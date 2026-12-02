@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>С Днём рождения, Евгений! 🔥</title>
+  <meta property="og:title" content="С Днём рождения, Евгений! 🔥" />
+  <meta property="og:description" content="Нажми, чтобы открыть мужскую открытку с сюрпризом 🏎️" />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com/css2?family=Russo+One&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at 20% 15%, #1e293b 0%, #0f172a 55%, #020617 100%);
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 14px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .bokeh {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(55px);
+      pointer-events: none;
+      z-index: 0;
+      animation: floatBokeh 9s ease-in-out infinite alternate;
+    }
+    .b1 { width: 280px; height: 280px; background: rgba(245, 158, 11, 0.22); top: -40px; left: -50px; }
+    .b2 { width: 320px; height: 320px; background: rgba(59, 130, 246, 0.24); bottom: -60px; right: -40px; animation-delay: -3s; }
+    .b3 { width: 240px; height: 240px; background: rgba(239, 68, 68, 0.18); top: 45%; left: 55%; animation-delay: -6s; }
+
+    @keyframes floatBokeh {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(25px, -30px) scale(1.18); }
+    }
+
+    .ambient-spark {
+      position: fixed;
+      bottom: -20px;
+      pointer-events: none;
+      font-size: 16px;
+      opacity: 0;
+      z-index: 999;
+      animation: riseSpark linear forwards;
+    }
+    @keyframes riseSpark {
+      0% { transform: translateY(0) scale(0.6); opacity: 0; }
+      20% { opacity: 0.9; }
+      80% { opacity: 0.7; }
+      100% { transform: translateY(-105vh) scale(1.2); opacity: 0; }
+    }
+
+    .welcome-splash {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, #1e293b 0%, #0f172a 65%, #020617 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 24px;
+      text-align: center;
+      transition: opacity 0.9s ease, visibility 0.9s ease, transform 0.9s ease;
+    }
+    .welcome-splash.hide {
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(1.06);
+      pointer-events: none;
+    }
+
+    .welcome-title {
+      font-family: 'Russo One', sans-serif;
+      font-size: clamp(2.4rem, 9vw, 4rem);
+      font-weight: 400;
+      line-height: 1.15;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 8px 16px;
+      background: linear-gradient(
+        110deg,
+        #f59e0b 0%,
+        #ef4444 30%,
+        #fbbf24 55%,
+        #3b82f6 82%,
+        #f59e0b 100%
+      );
+      background-size: 260% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 4px 22px rgba(245, 158, 11, 0.35));
+      animation: neonFlow 3s ease-in-out infinite alternate;
+    }
+    @keyframes neonFlow {
+      0% { background-position: 0% 50%; transform: translateY(0) scale(0.98); }
+      100% { background-position: 100% 50%; transform: translateY(-4px) scale(1.03); }
+    }
+
+    .welcome-sub {
+      margin-top: 12px;
+      font-size: 0.96rem;
+      color: #cbd5e1;
+      max-width: 330px;
+      line-height: 1.5;
+    }
+    .btn-open-card {
+      margin-top: 32px;
+      padding: 16px 38px;
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      border-radius: 16px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #0f172a;
+      background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 50%, #ea580c 100%);
+      background-size: 200% auto;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 28px rgba(245, 158, 11, 0.4), 0 4px 12px rgba(234, 88, 12, 0.3);
+      animation: btnGlow 2.8s ease-in-out infinite alternate;
+    }
+    .btn-open-card::after {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -60%;
+      width: 45%;
+      height: 200%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+      transform: rotate(25deg);
+      animation: shineSweep 2.6s infinite;
+    }
+    @keyframes btnGlow {
+      0% { background-position: 0% 50%; transform: scale(1); }
+      100% { background-position: 100% 50%; transform: scale(1.04); }
+    }
+    @keyframes shineSweep {
+      0% { left: -60%; }
+      45%, 100% { left: 130%; }
+    }
+
+    .card {
+      width: 100%;
+      max-width: 390px;
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 26px;
+      padding: 16px 16px 18px;
+      text-align: center;
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.55),
+        0 0 30px rgba(245, 158, 11, 0.14);
+      position: relative;
+      z-index: 10;
+      transition: box-shadow 0.4s ease;
+    }
+
+    .card.music-aura {
+      animation: auraPulse 1.4s ease-in-out infinite alternate;
+    }
+    @keyframes auraPulse {
+      0% {
+        box-shadow:
+          0 20px 50px rgba(0, 0, 0, 0.6),
+          0 0 25px rgba(245, 158, 11, 0.22);
+      }
+      100% {
+        box-shadow:
+          0 20px 50px rgba(0, 0, 0, 0.7),
+          0 0 45px rgba(245, 158, 11, 0.48),
+          0 0 75px rgba(59, 130, 246, 0.28);
+      }
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+    .badge {
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #fbbf24;
+      padding: 4px 12px;
+      border-radius: 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .btn-music {
+      background: rgba(59, 130, 246, 0.2);
+      border: 1px solid rgba(59, 130, 246, 0.38);
+      color: #60a5fa;
+      padding: 4px 12px;
+      border-radius: 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-music.playing {
+      background: rgba(16, 185, 129, 0.22);
+      border-color: rgba(16, 185, 129, 0.45);
+      color: #34d399;
+    }
+
+    .sport-car {
+      width: 120px;
+      height: 56px;
+      margin: 2px auto 4px;
+      display: block;
+      filter: drop-shadow(0 6px 14px rgba(245, 158, 11, 0.32));
+      animation: carRev 2.2s ease-in-out infinite alternate;
+    }
+    @keyframes carRev {
+      0% { transform: translateX(-3px) scale(0.99); }
+      100% { transform: translateX(3px) scale(1.03); }
+    }
+
+    h1 {
+      font-family: 'Russo One', sans-serif;
+      font-size: 1.55rem;
+      font-weight: 400;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+      background: linear-gradient(90deg, #fbbf24, #f97316, #ef4444);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: neonFlow 4s ease-in-out infinite alternate;
+      line-height: 1.2;
+    }
+    .story {
+      color: #94a3b8;
+      font-size: 0.78rem;
+      line-height: 1.45;
+      margin-bottom: 10px;
+    }
+    .wish-box {
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid rgba(245, 158, 11, 0.32);
+      border-radius: 16px;
+      padding: 12px 14px;
+      min-height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      line-height: 1.45;
+      color: #f1f5f9;
+      box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.35);
+      transition: transform 0.22s ease, opacity 0.22s ease;
+    }
+    .wish-box.pop { transform: scale(0.96); opacity: 0.5; }
+
+    .btn-warm {
+      width: 100%;
+      padding: 13px 16px;
+      border: none;
+      border-radius: 14px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: #0f172a;
+      background: linear-gradient(120deg, #fbbf24 0%, #f59e0b 50%, #ea580c 100%);
+      background-size: 200% auto;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.35);
+      animation: btnGlow 3s ease-in-out infinite alternate;
+    }
+    .btn-warm::after {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -60%;
+      width: 40%;
+      height: 200%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+      transform: rotate(25deg);
+      animation: shineSweep 3.2s infinite;
+    }
+    .btn-warm:active { transform: scale(0.97); }
+
+    .counter {
+      margin-top: 6px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #64748b;
+    }
+
+    .scratch-title {
+      margin-top: 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #fbbf24;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .scratch-wrap {
+      position: relative;
+      width: 100%;
+      height: 195px;
+      border-radius: 18px;
+      overflow: hidden;
+      background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      user-select: none;
+      touch-action: none;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .trophy-icon {
+      width: 66px;
+      height: 66px;
+      margin-bottom: 4px;
+      filter: drop-shadow(0 6px 14px rgba(251, 191, 36, 0.45));
+      animation: trophyPulse 1.8s ease-in-out infinite alternate;
+    }
+    @keyframes trophyPulse {
+      0% { transform: scale(0.96) rotate(-2deg); }
+      100% { transform: scale(1.06) rotate(2deg); }
+    }
+
+    .secret-content {
+      font-family: 'Russo One', sans-serif;
+      font-size: 1.28rem;
+      color: #fbbf24;
+      line-height: 1.2;
+      z-index: 1;
+      text-transform: uppercase;
+    }
+    .secret-sub {
+      display: block;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-top: 6px;
+      line-height: 1.38;
+      max-width: 290px;
+      text-transform: none;
+    }
+
+    canvas#scratchCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      cursor: pointer;
+      transition: opacity 0.75s ease;
+    }
+
+    .particle, .ambient-spark {
+      position: fixed;
+      pointer-events: none;
+      z-index: 999;
+    }
+    .particle {
+      font-size: 22px;
+      animation: flyUp 1.5s ease-out forwards;
+    }
+    @keyframes flyUp {
+      0% { opacity: 1; transform: translateY(0) scale(0.8); }
+      100% { opacity: 0; transform: translateY(-140px) scale(1.4); }
+    }
+  </style>
+</head>
+<body>
+  <div class="bokeh b1"></div>
+  <div class="bokeh b2"></div>
+  <div class="bokeh b3"></div>
+
+  <div class="welcome-splash" id="splash">
+    <div class="welcome-title">С Днём рождения, Евгений! 🔥</div>
+    <div class="welcome-sub">Мощный заряд энергии, правильных слов и мужского драйва в твой день</div>
+    <button class="btn-open-card" id="openCardBtn">Открыть открытку 🏎️</button>
+  </div>
+  <div class="card" id="mainCard">
+    <div class="top-bar">
+      <div class="badge">⚡ С Днём рождения</div>
+      <button class="btn-music" id="musicBtn">🎵 Включить песню</button>
+    </div>
+
+    <svg class="sport-car" viewBox="0 0 200 80" xmlns="http://w3.org">
+      <defs>
+        <linearGradient id="carBody" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#ef4444"/>
+          <stop offset="55%" stop-color="#f97316"/>
+          <stop offset="100%" stop-color="#fbbf24"/>
+        </linearGradient>
+        <linearGradient id="carGlass" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#38bdf8"/>
+          <stop offset="100%" stop-color="#0f172a"/>
+        </linearGradient>
+      </defs>
+      <path d="M18,52 L24,38 L58,34 L86,18 L142,18 L170,35 L190,42 L188,56 L165,56 A16,16 0 0,0 133,56 L67,56 A16,16 0 0,0 35,56 L16,56 Z" fill="url(#carBody)"/>
+      <path d="M66,34 L89,22 L136,22 L156,34 Z" fill="url(#carGlass)"/>
+      <circle cx="51" cy="56" r="13" fill="#0f172a" stroke="#94a3b8" stroke-width="3"/>
+      <circle cx="51" cy="56" r="5" fill="#fbbf24"/>
+      <circle cx="149" cy="56" r="13" fill="#0f172a" stroke="#94a3b8" stroke-width="3"/>
+      <circle cx="149" cy="56" r="5" fill="#fbbf24"/>
+      <path d="M184,42 L192,44 L188,48 Z" fill="#fef08a"/>
+      <path d="M14,42 L20,42 L18,47 L12,47 Z" fill="#dc2626"/>
+    </svg>
+
+    <h1>Евгений, с Днюхой! ⚡</h1>
+    <p class="story">
+      Жми на кнопку ниже за порцией мощных пожеланий и стирай защитный слой внизу — там главный бонус!
+    </p>
+
+    <div class="wish-box" id="wishBox">
+      Жми на кнопку ниже, чтобы зарядиться первым тостом 🔥
+    </div>
+
+    <button class="btn-warm" id="warmBtn">Получить заряд энергии ⚡</button>
+    <div class="counter" id="counter">Открыто тостов: 0 из 65</div>
+
+    <div class="scratch-title">🪙 Сотри защитный слой пальцем:</div>
+    <div class="scratch-wrap" id="wrap">
+      <svg class="trophy-icon" viewBox="0 0 120 120" xmlns="http://w3.org">
+        <defs>
+          <linearGradient id="goldCup" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fef08a"/>
+            <stop offset="50%" stop-color="#f59e0b"/>
+            <stop offset="100%" stop-color="#b45309"/>
+          </linearGradient>
+        </defs>
+        <path d="M35,24 L85,24 L80,62 C78,76 68,82 60,82 C52,82 42,76 40,62 Z" fill="url(#goldCup)"/>
+        <path d="M35,32 C20,32 18,52 38,56" fill="none" stroke="#f59e0b" stroke-width="6" stroke-linecap="round"/>
+        <path d="M85,32 C100,32 102,52 82,56" fill="none" stroke="#f59e0b" stroke-width="6" stroke-linecap="round"/>
+        <rect x="54" y="80" width="12" height="16" fill="#d97706"/>
+        <rect x="38" y="96" width="44" height="10" rx="3" fill="url(#goldCup)"/>
+        <polygon points="60,36 63,45 73,45 65,51 68,60 60,54 52,60 55,51 47,45 57,45" fill="#fffbeb"/>
+      </svg>
+
+      <div class="secret-content">
+        Человек-энергия, Евгений! ⚡
+        <span class="secret-sub">Ты несёшь свет в дома и тепло в сердца людей. Пусть всё твоё добро возвращается к тебе в мегаваттах счастья, здоровья и больших побед! 🏆🔥</span>
+      </div>
+      <canvas id="scratchCanvas"></canvas>
+    </div>
+  </div>
+
+  <audio id="bgMusic" src="Beatles_-_Yesterday.mp3" loop preload="auto"></audio>
+  <script>
+    const wishes = [
+      "Евгений, ты даришь людям свет и в профессии, и по жизни — пусть твоя внутренняя батарейка никогда не садится! ⚡",
+      "Желаю стального здоровья, работы без единого короткого замыкания и мощного заряда энергии на каждый день 🔥",
+      "Пусть всё добро, которое ты делаешь людям, возвращается к тебе в мегаваттах удачи, уважения и достатка!",
+      "Евгений, оставайся таким же надёжным мужиком с большим сердцем, на которого всегда можно положиться 🏆",
+      "Пусть финансы растут быстрее, чем обороты на тахометре, а в жизни всегда горит зелёный свет 💰",
+      "Желаю верных друзей рядом, с которыми хоть в разведку, хоть на край света!",
+      "Пусть в твоей жизни будет высокое напряжение только от крутых эмоций, драйва и больших побед ⚡",
+      "Евгений, пусть в твоём гараже всегда стоит тачка мечты, а в жизни не будет ни одной пробки на пути к целям 🏎️",
+      "Желаю, чтобы твои амбиции всегда совпадали с твоими возможностями, и даже с запасом!",
+      "Пусть любое начатое дело заканчивается твоей уверенной победой и заслуженным уважением 🔥",
+      "Желаю отличного настроения, крепкого сна и бодрого утра без лишней суеты!",
+      "Евгений, пусть судьба подкидывает только крутые шансы, а ты ловишь их на лету 🦅",
+      "Пусть в баке всегда будет полный запас топлива, а в душе — свет, тепло и азарт к жизни!",
+      "Желаю, чтобы рядом были люди, которые так же искренне ценят твоё добро и поддерживают тебя во всём!",
+      "Пусть все преграды разлетаются в пыль перед твоим упорством и характером 💪",
+      "Евгений, желаю покорять любые вершины легко, красиво и с победным финишем!",
+      "Пусть в твоём доме всегда царят достаток, уют и крепкий семейный тыл!",
+      "Желаю мощных идей, смелых решений и блестящих результатов во всех делах ⚡",
+      "Пусть каждый новый год жизни добавляет тебе мудрости, статуса и крутых возможностей!",
+      "Евгений, пусть ни один шторм не собьёт тебя с выбранного курса — держи штурвал уверенно ⚓",
+      "Желаю ярких путешествий, незабываемых маршрутов и отличной компании в дороге!",
+      "Пусть здоровье будет богатырским, а силы восстанавливаются за считанные минуты!",
+      "Евгений, пусть удача станет твоим постоянным штурманом на всех жизненных трассах 🏎️",
+      "Желаю, чтобы каждый день приносил повод гордиться собой и своими результатами!",
+      "Пусть в жизни будет меньше пустых разговоров и больше реальных мужских поступков и побед!",
+      "Желаю, чтобы твои мечты не пылились на полке, а превращались в чёткие цели и сбывались!",
+      "Евгений, пусть энергия бьёт ключом, а любые трудности только закаляют характер 🔥",
+      "Желаю стабильности в делах, роста в доходах и полного порядка во всех сферах!",
+      "Пусть рядом всегда будет надёжное плечо друга и поддержка близких людей!",
+      "Евгений, желаю ловить кайф от каждого прожитого дня и брать от жизни максимум 🏆",
+      "Пусть в твоём календаре будет больше времени на качественный отдых, баню, шашлыки и любимые хобби!",
+      "Желаю, чтобы любая дверь открывалась перед тобой с первого раза!",
+      "Евгений, пусть твоя интуиция всегда безошибочно подсказывает самый выгодный и правильный путь!",
+      "Желаю железной выдержки, трезвого расчёта и громких триумфов!",
+      "Пусть погода за окном не влияет на твой боевой настрой — внутри всегда пусть светит солнце ☀️",
+      "Евгений, желаю, чтобы каждый твой шаг приводил к успеху, признанию и новым горизонтам!",
+      "Пусть техника и нервы никогда не подводят в самый ответственный момент!",
+      "Желаю тебе такой жизни, чтобы хотелось сказать: «Всё идёт именно так, как я задумал!» 🔥",
+      "Евгений, пусть уважение коллег, друзей и людей, которым ты помог, только крепнет с каждым годом!",
+      "Желаю крутых подарков судьбы, приятных сюрпризов и больших побед без лишних потерь!",
+      "Пусть в твоём арсенале всегда будут нужные инструменты для решения любых задач ⚡",
+      "Евгений, желаю оставаться хозяином своей судьбы и самому писать сценарий своей жизни!",
+      "Пусть каждый вечер приносит чувство удовлетворения от круто проведённого дня!",
+      "Желаю, чтобы любые инвестиции — времени, сил или добра — окупались в десятикратном размере 💰",
+      "Евгений, пусть над головой всегда будет мирное небо, а под ногами — твёрдая почва!",
+      "Желаю драйва в крови, ясности в голове и уверенности в завтрашнем дне!",
+      "Пусть все завистники остаются далеко позади в зеркале заднего вида 🏎️",
+      "Евгений, желаю крепкой дружбы, проверенной временем, и тёплых встреч за большим столом!",
+      "Пусть здоровье позволяет покорять любые высоты и не знать усталости!",
+      "Желаю, чтобы каждый твой день был заряжен на успех, позитив и новые достижения 🏆",
+      "Евгений, пусть в жизни будет место и для серьёзных дел, и для отличного мужского отдыха!",
+      "Желаю неиссякаемого оптимизма, острого ума и победного настроения!",
+      "Пусть все твои планы реализуются точно в срок и без лишних нервов!",
+      "Евгений, желаю тебе всегда оставаться на высоте и задавать высокую планку во всём 🔥",
+      "Пусть в твоём доме всегда пахнет вкусным мясом, уютом и хорошим настроением!",
+      "Желаю, чтобы на твоём пути горел только зелёный свет во всех начинаниях 🚦",
+      "Евгений, пусть каждый прожитый год оставляет в памяти только крутые истории и яркие кадры!",
+      "Желаю тебе богатства — не только материального, но и душевного, в кругу родных и друзей!",
+      "Пусть любая буря обходит твой дом стороной, а внутри всегда будет тепло и спокойно!",
+      "Евгений, желаю мощного рывка вперёд ко всем твоим главным целям в этом году ⚡",
+      "Пусть удача сама находит твой номер и звонит с отличными предложениями!",
+      "Желаю тебе всегда сохранять чувство юмора, бодрость духа и мужскую харизму!",
+      "Евгений, пусть твоя жизнь будет похожа на идеальный спорткар: красивая, мощная и надёжная 🏎️",
+      "Желаю здоровья на сто лет вперёд и неисчерпаемого запаса жизненных сил!",
+      "С Днём рождения, Евгений! Будь счастлив, успешен, здоров и непобедим во всём! 🏆🔥"
+    ];
+    const splash = document.getElementById('splash');
+    const openCardBtn = document.getElementById('openCardBtn');
+    const mainCard = document.getElementById('mainCard');
+    const wishBox = document.getElementById('wishBox');
+    const warmBtn = document.getElementById('warmBtn');
+    const counter = document.getElementById('counter');
+    const musicBtn = document.getElementById('musicBtn');
+    const bgMusic = document.getElementById('bgMusic');
+
+    let remaining = [...wishes];
+    let openedCount = 0;
+    let isPlaying = false;
+
+    function startMusic() {
+      bgMusic.play().then(() => {
+        isPlaying = true;
+        musicBtn.textContent = '⏸ Пауза';
+        musicBtn.classList.add('playing');
+        mainCard.classList.add('music-aura');
+      }).catch(() => {});
+    }
+
+    function stopMusic() {
+      bgMusic.pause();
+      isPlaying = false;
+      musicBtn.textContent = '🎵 Включить песню';
+      musicBtn.classList.remove('playing');
+      mainCard.classList.remove('music-aura');
+    }
+
+    setInterval(() => {
+      const spark = document.createElement('div');
+      spark.className = 'ambient-spark';
+      const floatingIcons = ['🔥', '⚡', '🏎️', '🏆'];
+      spark.textContent = floatingIcons[Math.floor(Math.random() * floatingIcons.length)];
+      spark.style.left = Math.random() * 100 + 'vw';
+      const duration = 5 + Math.random() * 4;
+      spark.style.animationDuration = duration + 's';
+      document.body.appendChild(spark);
+      setTimeout(() => spark.remove(), duration * 1000);
+    }, 900);
+
+    function spawnParticles(x, y, count = 8) {
+      const icons = ['🔥', '⚡', '🏎️', '🏆', '💪', '🥃'];
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('div');
+        el.className = 'particle';
+        el.textContent = icons[Math.floor(Math.random() * icons.length)];
+        el.style.left = (x + (Math.random() - 0.5) * 160) + 'px';
+        el.style.top = (y + (Math.random() - 0.5) * 50) + 'px';
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1500);
+      }
+    }
+
+    openCardBtn.addEventListener('click', (e) => {
+      splash.classList.add('hide');
+      bgMusic.volume = 1.0;
+      startMusic();
+      spawnParticles(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2, 14);
+      setTimeout(initCanvas, 60);
+    });
+
+    musicBtn.addEventListener('click', () => {
+      if (!isPlaying) {
+        startMusic();
+      } else {
+        stopMusic();
+      }
+    });
+
+    warmBtn.addEventListener('click', (e) => {
+      if (remaining.length === 0) {
+        remaining = [...wishes];
+        openedCount = 0;
+      }
+      const idx = Math.floor(Math.random() * remaining.length);
+      const selected = remaining.splice(idx, 1).at(0);
+      openedCount++;
+
+      wishBox.classList.add('pop');
+      setTimeout(() => {
+        wishBox.textContent = selected;
+        wishBox.classList.remove('pop');
+      }, 150);
+
+      counter.textContent = `Открыто тостов: ${openedCount} из ${wishes.length}`;
+      spawnParticles(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2, 8);
+    });
+
+    const canvas = document.getElementById('scratchCanvas');
+    const ctx = canvas.getContext('2d');
+    const wrap = document.getElementById('wrap');
+    let isDrawing = false;
+    let isRevealed = false;
+    let scratchMoves = 0;
+
+    function initCanvas() {
+      if (isRevealed) return;
+      canvas.width = wrap.offsetWidth;
+      canvas.height = wrap.offsetHeight;
+      const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+      grad.addColorStop(0, '#334155');
+      grad.addColorStop(0.35, '#94a3b8');
+      grad.addColorStop(0.7, '#475569');
+      grad.addColorStop(1, '#1e293b');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = '#fbbf24';
+      ctx.font = '800 13px Montserrat, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('🔥 СОТРИ ЗАЩИТНЫЙ СЛОЙ ПАЛЬЦЕМ 🔥', canvas.width / 2, canvas.height / 2 + 5);
+    }
+
+    function revealAll() {
+      if (isRevealed) return;
+      isRevealed = true;
+      canvas.style.opacity = '0';
+      setTimeout(() => { canvas.style.display = 'none'; }, 750);
+      const rect = wrap.getBoundingClientRect();
+      spawnParticles(rect.left + rect.width / 2, rect.top + rect.height / 2, 18);
+    }
+
+    function scratch(x, y) {
+      if (isRevealed) return;
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.beginPath();
+      ctx.arc(x, y, 21, 0, Math.PI * 2);
+      ctx.fill();
+
+      scratchMoves++;
+      if (scratchMoves > 75) {
+        revealAll();
+      }
+    }
+
+    function getPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      const touch = e.touches ? e.touches.item(0) : null;
+      const clientX = touch ? touch.clientX : e.clientX;
+      const clientY = touch ? touch.clientY : e.clientY;
+      return { x: clientX - rect.left, y: clientY - rect.top };
+    }
+
+    canvas.addEventListener('mousedown', (e) => { isDrawing = true; const p = getPos(e); scratch(p.x, p.y); });
+    canvas.addEventListener('mousemove', (e) => { if (isDrawing) { const p = getPos(e); scratch(p.x, p.y); } });
+    window.addEventListener('mouseup', () => { isDrawing = false; });
+
+    canvas.addEventListener('touchstart', (e) => { isDrawing = true; const p = getPos(e); scratch(p.x, p.y); });
+    canvas.addEventListener('touchmove', (e) => { if (isDrawing) { const p = getPos(e); scratch(p.x, p.y); } });
+    window.addEventListener('touchend', () => { isDrawing = false; });
+
+    window.addEventListener('load', initCanvas);
+    window.addEventListener('resize', initCanvas);
+  </script>
+</body>
+</html>
